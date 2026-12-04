@@ -1,0 +1,25 @@
+Qtd turnos = COUNTROWS(Turnos)
+
+Horas online = SUM(Turnos[horas_online])
+
+Km rodados = SUM(Turnos[km_total])
+
+Receita = SUM(Turnos[receita])
+
+Custos = SUM(Turnos[combustivel]) + SUM(Turnos[outros_custos])
+
+Resultado operacional = [Receita] - [Custos]
+
+Resultado por hora = DIVIDE([Resultado operacional], [Horas online])
+
+Resultado por km = DIVIDE([Resultado operacional], [Km rodados])
+
+Custo simulado por km =
+DIVIDE(SELECTEDVALUE(Gasolina[Gasolina], 6.65), SELECTEDVALUE(Consumo[Consumo], 38.4375))
+    + (150 / 25000) + (430 / 35000) + (350 / 50000) + (52.50 / 3000)
+
+Resultado simulado por hora =
+DIVIDE([Receita] - [Km rodados] * [Custo simulado por km], [Horas online])
+
+Receita por hora para meta =
+SELECTEDVALUE(Meta[Meta], 40) + DIVIDE([Km rodados] * [Custo simulado por km], [Horas online])
