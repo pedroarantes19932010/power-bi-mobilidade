@@ -22,4 +22,10 @@ Resultado simulado por hora =
 DIVIDE([Receita] - [Km rodados] * [Custo simulado por km], [Horas online])
 
 Receita por hora para meta =
-SELECTEDVALUE(Meta[Meta], 40) + DIVIDE([Km rodados] * [Custo simulado por km], [Horas online])
+VAR Horas = [Horas online]
+RETURN
+    IF(
+        Horas > 0,
+        SELECTEDVALUE(Meta[Meta], 40) + DIVIDE([Km rodados] * [Custo simulado por km], Horas),
+        BLANK()
+    )
