@@ -30,6 +30,12 @@ Cada célula mostra R$/h e a quantidade de turnos entre parênteses. No relatór
 
 As diferenças da base fictícia servem para exercitar o modelo. O resultado por hora divide o resultado total pelas horas totais de cada recorte.
 
+## Conferir a base antes de importar
+
+Na pasta do repositório, execute `python scripts/verificar_base.py --conferir-readme` (Python 3.10 ou superior; não exige instalação de dependências). Ele valida o CSV, recalcula as duas tabelas acima e retorna erro se houver divergência. Para conferir outro arquivo, use `python scripts/verificar_base.py caminho/turnos.csv` sem essa opção. O script só lê o arquivo local e não envia dados.
+
+Use as oito colunas de [turnos-demonstracao.csv](data/turnos-demonstracao.csv), separadas por ponto e vírgula, com datas `AAAA-MM-DD` e ponto decimal. O número exibido nos erros de validação corresponde ao registro de dados (1 é o primeiro depois do cabeçalho).
+
 ## Reproduzir no Power BI Desktop
 
 1. Baixe o repositório. Em **Transformar dados → Gerenciar parâmetros**, crie o parâmetro de texto `CaminhoCsv` com o caminho absoluto de [turnos-demonstracao.csv](data/turnos-demonstracao.csv).
@@ -45,5 +51,7 @@ As diferenças da base fictícia servem para exercitar o modelo. O resultado por
 | Simulador Factor 150 | Segmentações de gasolina, consumo e meta por hora, com seleção única. Cartões de custo simulado por km, resultado simulado por hora e receita por hora necessária para a meta. |
 
 No simulador, combustível e manutenção estimados substituem os custos registrados. A reserva cobre relação, pneus e óleo. Para atualizar com dados reais, prepare um CSV local com as mesmas colunas, aponte o parâmetro para o novo arquivo e atualize o relatório. Quando os aplicativos rodarem juntos, contabilize horas e quilômetros uma única vez.
+
+Se o filtro não selecionar nenhum turno, o cartão de receita por hora para a meta deve ficar em branco: não há horas ou quilometragem para estimar o custo nesse recorte.
 
 Este repositório contém a base, as consultas, as medidas e a prévia calculada. O arquivo `.pbix` deve ser montado e validado no Power BI Desktop.
